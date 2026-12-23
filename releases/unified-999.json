@@ -1,0 +1,57 @@
+{
+  "network": "HyperEVM Mainnet",
+  "chainId": 999,
+  "fromBlock": 54587082,
+  "reader": "0x44911D93bA26DD28809193272A165E17b2cAd2f5",
+  "factory": "0x6CBEe73446Ad1B047dFABBF653c7C1b7764E57C6",
+  "spot": "0x9A1c3feD036b67ce15231645A7e78176582F731c",
+  "margin": "0x46801BCF811E606A385F69affC91Aecbc6DF6b9e",
+  "impl": "0x660038Ce4976f477382D29200f26CB5A871EFfDE",
+  "market": "0x5C0f4177d73f1A3a861e51bfB62AbC45f59EB619",
+  "owner": "0xFeff4Af8E80Beefb8a59f3Dbc737d01F08A0B231",
+  "treasury": "0xFeff4Af8E80Beefb8a59f3Dbc737d01F08A0B231",
+  "feeToken": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+  "verifiedAt": "2026-12-22T14:27:11.401Z",
+  "transactions": [
+    {
+      "action": "HyperEVMRead",
+      "hash": "0xce9b57e4a68f536f7d3ee9cb5e1f5892ce353b9722a5b66133ce067f6ac13619",
+      "block": 54587021,
+      "blockHash": "0xd7fd1feb63ca3655a884dd3a4c49e7793deef5322c59ed7945b68564b91c09e1",
+      "address": "0x44911D93bA26DD28809193272A165E17b2cAd2f5",
+      "status": "success"
+    },
+    {
+      "action": "EavefiStrategyFactory",
+      "hash": "0xf700bb57d85677026af04563b8b803cb016009fa3a640f5205092422ec86d8fe",
+      "block": 54587082,
+      "blockHash": "0xcbb96eefd08b3d3cab00a2229aa790647b1b0f1b04222152310679601750bc72",
+      "address": "0x6CBEe73446Ad1B047dFABBF653c7C1b7764E57C6",
+      "status": "success"
+    },
+    {
+      "action": "UnifiedSpot",
+      "hash": "0xf9a3db11cd82661bf5a730b45ea3db0773fe7b2bb9ff98ec940e4e39e93e5d69",
+      "block": 54587143,
+      "blockHash": "0x63920fa6a92f110e81e36c2f43fd2d9591c2660fc42cd4f0ed1cde196356fa41",
+      "address": "0x9A1c3feD036b67ce15231645A7e78176582F731c",
+      "status": "success"
+    },
+    {
+      "action": "UnifiedMargin",
+      "hash": "0xf8e99eb202e5a65c28a2f0ed4d101c08f575d0e5e0148eae92ea1acb67ac0882",
+      "block": 54587204,
+      "blockHash": "0xa92123ca5044f6c5764428615bbf90f2fb9aba22846c25be60a347fd8ab315b9",
+      "address": "0x46801BCF811E606A385F69affC91Aecbc6DF6b9e",
+      "status": "success"
+    },
+    {
+      "action": "connect(spot, margin)",
+      "hash": "0xfa5f3124e0b6cdf992dd7729ea957147c4739f6c37101c1f6200aecc2930e583",
+      "block": 54587265,
+      "blockHash": "0x86a636b841d67d59dc50d1a6c7608567339bd960d8048ca9836534a561db54f0",
+      "address": "0x6CBEe73446Ad1B047dFABBF653c7C1b7764E57C6",
+      "status": "success"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.55 "Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.025em;color:#192a2b;background:#f4f7f6;word-break:keep-all}
+.wrap{width:min(100% - 40px,1000px);margin:auto}
+.bar{display:flex;align-items:center;justify-content:space-between}
+header{background:#fff;border-bottom:1px solid #dde6e3}
+header .bar{height:74px}
+.brand{font:bold 28px Arial;letter-spacing:-1.6px;display:flex;gap:8px;align-items:center}
+.net,#progress{font-size:13px;font-weight:650;color:#056249;background:#e2f5ed;border-radius:20px;padding:6px 13px}
+.net:before{content:"";display:inline-block;background:#159269;border-radius:50%;width:8px;height:8px;margin-right:8px}
+.label{margin:48px 0 7px;color:#10765d;font-size:12px;font-weight:750;letter-spacing:.1em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4vw,38px);letter-spacing:-.055em;line-height:1.35}
+h2{font-size:20px;letter-spacing:-.04em}
+p,dt,small{color:#586b6a}
+.intro,#desc{margin-top:9px}
+.layout{display:grid;grid-template-columns:36% 1fr;gap:22px;margin:30px 0 24px;align-items:start}
+section{border:1px solid #dae5e1;background:#fff;border-radius:19px;padding:30px;box-shadow:0 4px 12px #18372904;min-width:0}
+ol{list-style:none;counter-reset:steps;padding:0;margin:24px 0 0}
+li{padding:0 0 20px 55px;counter-increment:steps;position:relative}
+li:last-child{padding-bottom:0}
+li:before{content:counter(steps);position:absolute;left:0;top:3px;width:37px;height:37px;border-radius:50%;text-align:center;font:bold 15px/37px Arial;color:#5f7170;background:#eff3f2}
+li.current:before,button{color:white;background:#067558}
+li.done:before{content:"✓";color:#056249;background:#d9f1e7}
+li.current b,a{color:#067558}
+small{font-size:12px;display:block;letter-spacing:.01em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:13px;margin:22px 0 11px;border-block:1px solid #e5ebe9;padding:19px 0}
+dd{font-weight:650;margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+button,select,textarea,input{font:inherit;border-radius:10px;border:1px solid #ccd9d5;padding:11px;width:100%;margin-top:13px}
+button{font-weight:700;cursor:pointer;border:0;min-height:48px}
+button.light{background:#e6f2ee;color:#0d664e}
+button:hover:not(:disabled){filter:brightness(.93)}
+button:disabled{opacity:.48;cursor:default}
+input[type=checkbox]{width:19px;height:19px;margin:2px 0;flex-shrink:0;accent-color:#067558}
+label{display:flex;align-items:flex-start;gap:10px;margin:18px 0 2px}
+.caption,details,label,footer,#status{font-size:14px}
+.caption,details{margin-top:16px}
+summary{cursor:pointer;color:#38635b}
+details p,footer p{margin:7px 0}
+code{display:block;margin-top:4px;padding:9px 11px;border-radius:7px;background:#f3f6f5;font:13px/1.55 Consolas,monospace;overflow-wrap:anywhere;letter-spacing:0}
+#status{margin-top:16px;border-radius:10px;background:#edf6f3;padding:13px;color:#115c49;overflow-wrap:anywhere}
+#status.error{color:#8e3817;background:#fff2e8}
+#blocks{margin-top:18px;padding:16px;background:#f2f8f5;border:1px solid #d7e9e1;border-radius:12px}
+#blocks p{font-size:14px;margin-top:10px}
+#blocks code{background:white;letter-spacing:0}
+#blockState{font-size:13px;font-weight:700;color:#07664f}
+#blocks .caution{color:#873e1a}
+#localNetwork{margin:14px 0;padding:15px;border-radius:10px;background:#fff;border:1px solid #cdded8}
+#localNetwork strong{color:#075b49}
+#localNetwork code{background:#f3f6f5}
+#localNetwork label{margin-top:13px}
+#reconnectPanel{border:1px solid #c4dad2;border-radius:10px;padding:13px;background:white}
+#reconnectPanel summary{font-weight:650;color:#105c47}
+#reconnectPanel code{background:#f3f6f5}
+#reconnectPanel label{margin-top:12px}
+#status{white-space:pre-line}
+footer{padding:0 6px 34px}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.layout{grid-template-columns:1fr;margin-top:19px;gap:16px}.label{margin-top:28px}section{padding:20px}ol{display:flex;justify-content:space-between;gap:5px;margin-top:14px}li{font-size:11px;text-align:center;padding:41px 0 0;flex:1}li:before{left:50%;transform:translateX(-50%);top:0;width:32px;height:32px;line-height:32px}small{display:none}dl{font-size:13px;gap:9px}.net{font-size:12px}.brand{font-size:23px}}

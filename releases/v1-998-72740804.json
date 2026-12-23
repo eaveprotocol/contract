@@ -1,0 +1,12 @@
+{
+  "chainId": 998,
+  "administrator": "0x8AA81CCa514caAF9aC9167683d0218A11439fd52",
+  "treasury": "0x74A7d6307E42751F7965212e4d6011b77EeF5258",
+  "transactions": {
+    "reader": "0xebcc4fa769d9e7330f8cf45750b194fc6f00bbfa5b75c7f559d6582b0c79c7b9",
+    "wallet": "0x957ce1bd19b1fc01298b524091c01996cef3f85f02dcbd2c5db8ee539cb96bf3",
+    "spot": "0x295fa21f8c3646520aebcfc4f58a9dc2bc001944ed7e570e5878ef8f396d0e6c",
+    "hedge": "0xd1fb1eb600800cb8cbc698df068773bae97f47bdbc24dd6bc46e2a300ab69197",
+    "perp": "0x80daaa4f3317952203d53e369b9c7b5976515d11771bfc1e9bd9d7cbe0abef42"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-pages/
+dist-v1/
+.generated/
+.env
+.env.*
+!.env*.example
+*.sqlite*
+coverage/
+test-results/
+*.log
+data/

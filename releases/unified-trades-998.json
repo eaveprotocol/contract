@@ -1,0 +1,365 @@
+{
+  "chainId": 998,
+  "spotFactory": "0xA6F8af09F5b2eCa7443f072a0B7A6C4DD5BF76e3",
+  "zroTestFactory": "0x66d5cd2e39D8fd3A4CC7E6fcfe9462e65128189e",
+  "zroMargin": "0x502f804F8A66F4C31a33de564343F9ED5CB517c2",
+  "spot": [
+    {
+      "name": "c1a0",
+      "scenario": "Public BTC IF buy",
+      "strategy": "0x31Aff3bc509143deCf22dB0330BfBF5758286d18",
+      "wallet": "0x2112423AbC2e0135360ae57ad3dAeE4779bf4e93",
+      "submit": "0x7d585cf32afef1afe41f5fda9e856efe1f77845dbe92cc0c0b10ffa4863d67fc",
+      "order": {
+        "oid": 67499203148,
+        "hash": "0xee1163a80948ca31ef8b0430f0621c00004c7b8da44be90391da0efac84ca41c",
+        "side": "B",
+        "sz": "0.08",
+        "px": "133.99"
+      }
+    },
+    {
+      "name": "c2a0",
+      "scenario": "Restricted spot bid AND spread sell",
+      "strategy": "0xE6d7bd2168db3CE016c6462c019Af02c40800a27",
+      "wallet": "0xBbf813b4f49FD49eD23bd3E811e6778f18888cc7",
+      "submit": "0x3c28e2ea406ea605388ce1a4f529b19fc2f14ebda26574730a4761ed8a6fd70b",
+      "order": {
+        "oid": 67499220984,
+        "hash": "0xe8aeb622f5eaf14aea280430f063ae0000e9ce0890ee101c8c776175b4eecb35",
+        "side": "A",
+        "sz": "0.12",
+        "px": "90.002"
+      }
+    },
+    {
+      "name": "c3a0",
+      "scenario": "Amend blocked IF to buy",
+      "strategy": "0xe468d263a1BEC5dB8Dcb8F0CD6f47A8AD0DB5d20",
+      "wallet": "0x09dC79E6b09EeF4452Ed1e83d7325d5A29ce1653",
+      "submit": "0x94e518028694bbe2bbb070b9f7ae4676a550e317e30c35c37c09612020c27ac6",
+      "order": {
+        "oid": 67499250934,
+        "hash": "0xda39043614aba135dbb20430f0660a0000741c1bafaec0077e01af88d3af7b20",
+        "side": "B",
+        "sz": "0.08",
+        "px": "133.99"
+      }
+    },
+    {
+      "name": "c4a0",
+      "scenario": "Rotate caller then sell",
+      "strategy": "0xb8179e3fed02bc23980a7e6c6d375515AF410C32",
+      "wallet": "0x5E3A9879AE911D5F5197b0fCdAD76E1134912DA1",
+      "submit": "0x510a07de7182377af7c2659e16778bdd44bf8a4c0d74132e0639fd5b4ab83593",
+      "order": {
+        "oid": 67499258593,
+        "hash": "0x6a4e474cab472b846bc80430f066bc0000895f32464a4a560e16f29f6a4b056f",
+        "side": "A",
+        "sz": "0.12",
+        "px": "90.002"
+      }
+    },
+    {
+      "name": "c5a0",
+      "scenario": "Resting bid then owner cancel",
+      "strategy": "0x0035a6140E1230Dc1d6cddA47Ef093fad40Aa4E2",
+      "wallet": "0xc14a92f3E245c06f01Aa9d2424aC1d0661A7CAeC",
+      "submit": "0xea525f3c4ffa1dd45c4ae4a9e9f90bf9e7aebcae0b8462eb7a77a6bbc1bc1bb8",
+      "cancel": "0xfa748f3e39da57a8aee87a9e97a8e964adccd6733f5771f3e883959f7c2b4fcb",
+      "coreCancel": "0xbc451890f0e38529bdbe0430f0651e00008030768be6a3fb600dc3e3afe75f14",
+      "expiry": 1797775895,
+      "order": {
+        "oid": 67499224307,
+        "hash": "0x36bc963cd92e17bf38360430f063f20000f7ae2274213691da85418f9821f1a9",
+        "side": "B",
+        "sz": "0.12",
+        "px": "85.0"
+      }
+    },
+    {
+      "name": "c6a0",
+      "scenario": "Resting ask then expiry cancel",
+      "strategy": "0x47107c4ce84817b9e9857B454FD1f2Be30E9DA6c",
+      "wallet": "0x4DD9dF94e28eD6E2beE8A7a1D007A3dD46Af4fd1",
+      "submit": "0x8280a73ff0f93dc9adca75f365ebbd05b56925439250225e836ec8e66d22f84d",
+      "cancel": "0xd7455ad951a68c66da22d76c09a3d273c9ac1990184793874046e37a6ca2ccf0",
+      "coreCancel": "0xeb98f10ae4d3065eed120430f06dc90000d408f07fd625308f619c5da3d6e049",
+      "expiry": 1797768961,
+      "order": {
+        "oid": 67499200363,
+        "hash": "0x6032bb197c2c387461ac0430f061e200006dd2ff172f574603fb666c3b20125f",
+        "side": "A",
+        "sz": "0.08",
+        "px": "150.0"
+      }
+    },
+    {
+      "name": "c7a0",
+      "scenario": "Buy and arm 1% take profit",
+      "strategy": "0x912054578225fb76D369C1D718c47533cC0A7C2D",
+      "wallet": "0x308422565165C2C7FD3f1EF14ea1451AC7F93443",
+      "submit": "0x3863c59cfa4823609f405ce35232dbf50d3d9b0787027ab39b84747fc0dd9987",
+      "order": {
+        "oid": 67499266816,
+        "hash": "0x2d70f78d63670ba72eea0430f067660000ac0f72fe6a2a79d139a2e0226ae591",
+        "side": "B",
+        "sz": "0.1",
+        "px": "133.99"
+      }
+    },
+    {
+      "name": "c8a0",
+      "scenario": "IF AND THEN buy THEN sell",
+      "strategy": "0xA64ddE306d8c2E74c02b3c6c67F0c41b272f0A92",
+      "wallet": "0x598d350259AbC6a91D58af54D0cbd9FEdaf48619",
+      "submit": "0xb98054f4e9b60a03ea4de6c8d97780378d07846f0efaf7982663dcfefa92f6dd",
+      "order": {
+        "oid": 67499274990,
+        "hash": "0xfd570318a3ec013efed00430f0680e0000921afe3eef2011a11fae6b62efdb29",
+        "side": "B",
+        "sz": "0.08",
+        "px": "133.99"
+      }
+    },
+    {
+      "name": "c8a1",
+      "scenario": "IF AND THEN buy THEN sell",
+      "strategy": "0xA64ddE306d8c2E74c02b3c6c67F0c41b272f0A92",
+      "wallet": "0x8bf5D872E34C4C026B620da67582203cE152dD63",
+      "submit": "0x4f32f2be7452edb7749aab67ebdd9b9666ef1790161da5aa3df91f91800038ee",
+      "order": {
+        "oid": 67499279216,
+        "hash": "0x4c21c15fdfa97a8e4d9b0430f0687a00005cd9457aac9960efea6cb29ead5478",
+        "side": "A",
+        "sz": "0.12",
+        "px": "90.002"
+      }
+    },
+    {
+      "name": "c9a0",
+      "scenario": "IF sell then new IF buy",
+      "strategy": "0xe24d53066301F7a89851EaDa31360Eb581eBaDB6",
+      "wallet": "0x19Be3a304a603718355a1F67dD892D35a0042D9A",
+      "submit": "0xf730f3554ce06ed2da05150cce41224f7036c553b0e05a8381a2f2b91eab1306",
+      "order": {
+        "oid": 67499284655,
+        "hash": "0x9aec7fa71b66f3dd9c660430f068e6000027978cb66a12af3eb52af9da6acdc8",
+        "side": "A",
+        "sz": "0.12",
+        "px": "90.002"
+      }
+    },
+    {
+      "name": "c9a1",
+      "scenario": "IF sell then new IF buy",
+      "strategy": "0xe24d53066301F7a89851EaDa31360Eb581eBaDB6",
+      "wallet": "0xFb440858B19FA43DE05c1AA5b51830fddE241256",
+      "submit": "0x0052aea349d4895ed041da8640e352332706c43a442e8b250590efc35942ccb3",
+      "order": {
+        "oid": 67499288313,
+        "hash": "0x10014fcdf043ad8c117b0430f0694c00003c67b38b46cc5eb3c9fb20af478776",
+        "side": "B",
+        "sz": "0.08",
+        "px": "133.99"
+      }
+    },
+    {
+      "name": "c10a0",
+      "scenario": "Marketable GTC sell",
+      "strategy": "0x991ecb597A3F80ebf988aD2BFE47d21175CC052d",
+      "wallet": "0x369EEB52240942B1EB5C689a3DCA842F3CD396d3",
+      "submit": "0x55b3f967984a1fa65f627ae5661091906af6b4f467da0f7afc3f88bd6f2fec4e",
+      "order": {
+        "oid": 67499302353,
+        "hash": "0x7c031b8cf74ef00c7d7c0430f06a7c00003e337292420ede1fcbc6dfb642c9f7",
+        "side": "A",
+        "sz": "0.12",
+        "px": "90.002"
+      }
+    }
+  ],
+  "perps": [
+    {
+      "name": "q0a0",
+      "strategy": "0xD9197C1399BC3d70d9577dfFE056213c80126594",
+      "wallet": "0x307C5aF290e4E1E1C7f9252823de2812806cb370",
+      "submit": "0x9c5937e28647816ab020aff9d0741577e8c158574691982d340d1be4d5afbb9c",
+      "settle": "0x108bb753889ad8d08b351f809392b8aa4cf059a3e58d265022a56d4323d6978b",
+      "close": [
+        "0x998c9a7077723e464e6c0bb07d475473c9b2332802671416aa0e32d3c2e4705a"
+      ],
+      "withdraw": "0x03ce58dff158518105480430f0ea3100000970c58c5b7053a7970432b05c2b6b",
+      "orders": [
+        {
+          "oid": 67500666050,
+          "hash": "0xd38507f0fd08e886d4fe0430f0e4080000c01fd6980c0758774db343bc0cc271",
+          "side": "B",
+          "sz": "16.0",
+          "px": "0.7103"
+        },
+        {
+          "oid": 67500668647,
+          "hash": "0x47dcf9ea796b4f5a49560430f0e44600001811d0146e6e2ceba5a53d386f2944",
+          "side": "A",
+          "sz": "16.0",
+          "px": "0.7095"
+        }
+      ]
+    },
+    {
+      "name": "q1a0",
+      "strategy": "0xceA3067D8969eAe4F4bA89b7A0e3445Ec4b43825",
+      "wallet": "0x0C1a0F69b3e36ebC37b53971CC504543497a3725",
+      "submit": "0x62be69372b3ba2d491014be32b018dd5a3541d32ef93b6d67f00c6ebc929dbff",
+      "settle": "0x79bfe8c1829127e694789e4783250ff914d2804f5fd8809250cd08a31e87c20e",
+      "close": [
+        "0xc13fabeab81cac3005b5b8b946ed00601e537147bd901ff9f986e82f63c30138"
+      ],
+      "withdraw": "0xccf447af416592f0ce6e0430f0eac600002f5f94dc68b1c270bcf30200696cdb",
+      "orders": [
+        {
+          "oid": 67500674828,
+          "hash": "0x83e11e5894d651e7855a0430f0e4c900001c363e2fd970b927a9c9ab53da2bd2",
+          "side": "A",
+          "sz": "16.0",
+          "px": "0.7095"
+        },
+        {
+          "oid": 67500680237,
+          "hash": "0x067627f74a9273e607ef0430f0e5550000b13fdce59592b8aa3ed34a09964dd0",
+          "side": "B",
+          "sz": "16.0",
+          "px": "0.7102"
+        }
+      ]
+    },
+    {
+      "name": "q2a0",
+      "strategy": "0x2542DD77EF88a6Bb3394fa822cc172733A95E731",
+      "wallet": "0xabA9C675b8a3d313a18554f227335e1D4a855a7C",
+      "submit": "0xcea6ae0a3c27b6e710e88eee96f95ff6dd120d348c0a856c9401e77cc6db945b",
+      "settle": "0xcf794d83aa87874cd0b7c18b3286b6eb0e90cf2fbce71bca11bb5ee91fd20bce",
+      "close": [
+        "0x7da79f7437a17ebe53511773ad30e7258919bc2638702ff2ade9364e532162f0",
+        "0x736d8a0bf7cf7dc9c6377814d63c8591bff35814e0153cdd121b7c74ec97d10f"
+      ],
+      "withdraw": "0x498612bf5f3453a24aff0430f0eb670000c12aa4fa377274ed4ebe121e382d8c",
+      "orders": [
+        {
+          "oid": 67500684072,
+          "hash": "0xae98654840f38368b0120430f0e5b30000d37d2ddbf6a23a5261109afff75d53",
+          "side": "B",
+          "sz": "32.0",
+          "px": "0.7102"
+        },
+        {
+          "oid": 67500687202,
+          "hash": "0x9c8ea99c792b5f819e080430f0e5f20000c9c182142e7e53405754ef382f396c",
+          "side": "A",
+          "sz": "16.0",
+          "px": "0.7094"
+        },
+        {
+          "oid": 67500690245,
+          "hash": "0xddd92e6bd4097080df520430f0e63800001446516f0c8f5281a1d9be930d4a6b",
+          "side": "A",
+          "sz": "16.0",
+          "px": "0.7094"
+        }
+      ]
+    },
+    {
+      "name": "q2a1",
+      "strategy": "0x2542DD77EF88a6Bb3394fa822cc172733A95E731",
+      "wallet": "0x20267b0a9F5E53aa2F18e85BA4C9457b9Fa6c260",
+      "submit": "0x9cf059f992353678345687ee66f0366cab1ff5737fb93f825972c455af60662c",
+      "settle": "0xc5273f146aa4b5620be52d0f1709cda25ae8a212ab625a781492f522c5b301d5",
+      "close": [
+        "0x72ed628b90aa9fa78ca1922e973765894f247c1a91810f8bed4d5b45883d900a",
+        "0x167a612bccebee1a979a3d2838791ee4d4f170af40d22b0f620504460f6d7277"
+      ],
+      "withdraw": "0xaec7c1c275c7e1fab0410430f0ec84000002d9a810cb00cc52906d1534cbbbe5",
+      "orders": [
+        {
+          "oid": 67500696271,
+          "hash": "0x4ceac00410f8c8e24e640430f0e6b3000025d7e9abfbe7b4f0b36b56cffca2cc",
+          "side": "A",
+          "sz": "32.0",
+          "px": "0.7094"
+        },
+        {
+          "oid": 67500699342,
+          "hash": "0xa7bbfb687c9104cba9350430f0e6f50000f7134e1794239d4b84a6bb3b94deb6",
+          "side": "B",
+          "sz": "16.0",
+          "px": "0.71021"
+        },
+        {
+          "oid": 67500702523,
+          "hash": "0x7c2b8927a40eb5fa7da50430f0e738000066a10d3f01d4cc1ff4347a63028fe5",
+          "side": "B",
+          "sz": "16.0",
+          "px": "0.70985"
+        }
+      ]
+    },
+    {
+      "name": "q3a0",
+      "strategy": "0xb9fA4dd3e418767E27ddeA7dD1b58ea78c2d8e0C",
+      "wallet": "0x36659Aa03ddBD1Dfc4926BaC8a37927F913E0253",
+      "submit": "0xa7c0155812f848c9c29f7634859a9e6bd8bfce3ba53aa3c60710cb455b53b3a1",
+      "settle": "0x6fb5ee8b6c29c7b8f7f1d1397b4d26f94dcb10a60fb349ce4415c1aab6eeef1c",
+      "close": [
+        "0x5c6fdc768b685da5e89e889173ca1b762f3a07234aee78dc36a7dce234059da0"
+      ],
+      "stop": true,
+      "withdraw": "0xeb88c45de9bd3762ed020430f0ed2f0000c3dc4384b056348f516fb0a8b1114d",
+      "orders": [
+        {
+          "oid": 67500709196,
+          "hash": "0x12440accd297a19613bd0430f0e7d500007f22b26d9ac068b60cb61f919b7b80",
+          "side": "A",
+          "sz": "16.0",
+          "px": "0.70886"
+        },
+        {
+          "oid": 67500713602,
+          "hash": "0xc12664d9b9606540c2a00430f0e8460000617cbf5463841264ef102c78643f2b",
+          "side": "B",
+          "sz": "16.0",
+          "px": "0.7095"
+        }
+      ]
+    },
+    {
+      "name": "q3a1",
+      "strategy": "0xb9fA4dd3e418767E27ddeA7dD1b58ea78c2d8e0C",
+      "wallet": "0xDCb0Bf29F4ce8dc7556eFcEF16F31da5A02C4949",
+      "submit": "0x51bf96da1c9850828f7c12e6cdf0d6ed09dbdb76c52a06a3d37c5f1bdb0ccf9f",
+      "settle": "0xdec555e9936fc34d9a72d4d6e02145ef5c859d17324daea0b3994271db706093",
+      "close": [
+        "0xf6a26a07fcd636f21f8698b642588e8bdb4f79a4e85506e34a46a468b67c4288"
+      ],
+      "withdraw": "0xf47f7ba1e3a3e41bf5f90430f0edba0000ba93877ea702ee984826f4a2a7be06",
+      "orders": [
+        {
+          "oid": 67500720561,
+          "hash": "0xc419dd8f1b69b0acc5930430f0e8e6000054f574b66ccf7e67e288e1da6d8a97",
+          "side": "B",
+          "sz": "16.0",
+          "px": "0.70966"
+        },
+        {
+          "oid": 67500728061,
+          "hash": "0x46aee72dd125d2ab48280430f0e9720000e9ff136c28f17dea7792809029ac95",
+          "side": "A",
+          "sz": "16.0",
+          "px": "0.70886"
+        }
+      ]
+    }
+  ],
+  "protocolClaim": "0xf8a5abf4df8c5957aade2551c5de07e8d06d240421cf8db3c304d5fe53a1d9fe",
+  "providerClaim": "0xf1cbbb4250266f909da1d6cfd7ae7bc2c259a288877cf7c4ace539ea384a759b"
+}

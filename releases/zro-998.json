@@ -1,0 +1,73 @@
+{
+  "chainId": 998,
+  "reader": "0x6f0884B2d6D5593cE4c9B14a5b03a4a1A54AdfE9",
+  "engine": "0x3Bb9E0a4C4E70bAF583cD31e2fA6f05284cEa00E",
+  "factory": "0x68227D9F949cB700eDd0c4e15965242b70287ddF",
+  "fromBlock": 72743062,
+  "owner": "0x8AA81CCa514caAF9aC9167683d0218A11439fd52",
+  "provider": "0xa25F21bf74b6e0ebea4694137CF8395CC42BFA8c",
+  "treasury": "0x74A7d6307E42751F7965212e4d6011b77EeF5258",
+  "startTime": 1797756077926,
+  "deployments": {
+    "feed": "0xb06e0a4ab860088eaf70797d731da4496da6ddc6c0c70a2f3b19a40ff71097b0",
+    "engine": "0xb07fd47eacc6b9b476a47ca756e13699a5abb92e5594438b771dd57f01a71ff7"
+  },
+  "long": {
+    "wallet": "0x4AC5442F3Bf1474e06A0884a120f4cEb27Fd4e39",
+    "id": "0x95b82f7323140945c864fa77ce3f22cc87504248eb0f0cd5848ac49147272e5d",
+    "intent": "0x8e013ca6172fa0e1b7f3bf07e7c2543c2838c036d75574e47b219e74169faa7e",
+    "transactions": {
+      "Create": "0x4a9d40c521cce4088a85a320d84a8e07c6ddcf690ca60d74dda410171fbd6642",
+      "Approve": "0x6b88faf9b407e4ef656eba7eb287ecf6de15306d7b7635f9f75dd04367981ade",
+      "Reg": "0x49952e72951fa59e73988760675b7f177a6cbe3e1fa7c7643bbe39bbeb1ca90a",
+      "Execute": "0x30668671c77c5185d7e153dc78d8f9fd48e1f8b0fe9d21e60a46081c1c81b398",
+      "Close1": "0x3b8a13b022282f54bd5348e2ffd30be9b162892439868ed1271ed0ee41064bb1",
+      "Settle": "0x23d37af02b539ba9a45c11f09dad16e0d4712ef828b7114a7489d17bb523de9d",
+      "Release": "0xa1370f71bfdff100bea5e1d4fd15bf81ccb25f43604c9c66e6cd6d5ca3a760ab",
+      "OwnerClaim": "0xb934eb3bc317396fbe1d26db06edde1fa56656b2a42dc00b2156d0c30790a7cf",
+      "ProtocolClaim": "0xb6bef61f96769514065aa58406ca4faedc6b7a8e3da583383e5f2a95003d50db",
+      "ProviderClaim": "0x8390d0ac25ead59761ddf54ebbaf7769fa683df8aab56dbefa899235c13293b0",
+      "Out": "0x172b59738adf32d87b798ebf2a1f97531070b73621fb79cc34a48a1402e80702",
+      "Ack": "0x96fdbf3facf2b6e386dd0bab7555bbf1ac614da414992e441e941e90cff6713b"
+    },
+    "core": {
+      "deposit": "0x9a7c0d197a2938ca9bf50430ed952801020024ff152c579c3e44b86c392d12b5",
+      "open": [
+        "0xf4cbbd26f547b39ff6450430ed97dc000006d50c904ad27298946879b44b8d8a"
+      ],
+      "close": [
+        "0x75e70a6afa0f2fe877600430ed9818000022225095024eba19afb5bdb90309d3"
+      ],
+      "withdraw": "0xb59b85bbcffdd0bcb7150430ed99630000d69da16af0ef8e5964310e8ef1aaa7"
+    }
+  },
+  "short": {
+    "wallet": "0x9A7599d9817Cef45b0C1c8d302E763c1B1996B56",
+    "id": "0x12b8491e70b554232d07d3eb336170c5d9194a63391d4fff4e12a23f400065d4",
+    "intent": "0x01ecd2396c0f7f2c9061bbb6c0d340142f9ed25d168599529f8ba05ec74d739b",
+    "transactions": {
+      "Create": "0x9f71a6b81fed69e2a15d6ddd392a41755026489799fac1abb9462a1e400fe171",
+      "Approve": "0xc64b93b649c0a7b79892774fa66737a5cc68b51c9c2da350f2e8257beb2d9ad5",
+      "Reg": "0x0be9e1b077d4cb42bc1c692b36bdbbb634fc0ab18c816e33429acec4a6a9afd1",
+      "Execute": "0x2ee8b9aa046fb6111e3a68cd7d9be12fdbff95da63c815e128f2c89da3b99215",
+      "Close1": "0x8b4bd0c165f4844be24f999a7797e7dcaa2296f10aa103071ef276a072882431",
+      "Settle": "0xa5d48153f88a6a0f822fc556d4694888b4139a68bc530be9edf3d738b1877fa0",
+      "Release": "0xb1dae4c9de4ad5fc11ab178badb306c5d51d0103e68925fe0392fb271e9dea92",
+      "OwnerClaim": "0x7f884ef16f6a1a02de332edf0d9df083246bd057d3773778dda4309998e60cda",
+      "ProtocolClaim": "0x627c104153fda7acaa16f9e235d838259b970bedb2c434dbdf0be82de6f39758",
+      "ProviderClaim": "0xe4c28901cf559561d402e5c8577157d8e9aa60e6adba1fead36b9a552363e9e6",
+      "Out": "0x8d7eb52e1c05b66bd07d911c94658410e4bc01287aa217ea5b7d7d8de9a68fa3",
+      "Ack": "0x9fd2facadbc31e03f7cbb7327f1286eaa1767c0173c3135a37bf04abf47be3e0"
+    },
+    "core": {
+      "deposit": "0xbc3c9cc52c5fbd92bdb60430ed9587010200b4aac752dc6460054817eb53977d",
+      "open": [
+        "0xd38f7160f3b5ecc8d5090430ed9a4f0000ca89468eb90b9a77581cb3b2b9c6b3"
+      ],
+      "close": [
+        "0xa7feff201b239df7a9780430ed9a9200003a1705b626bcc94bc7aa72da2777e2"
+      ],
+      "withdraw": "0x01f70f335a56bc9103700430ed9c010000322718f559db63a5bfba86195a967b"
+    }
+  }
+}

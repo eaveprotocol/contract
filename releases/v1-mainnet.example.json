@@ -1,0 +1,6 @@
+{
+  "chainId": 999,
+  "administrator": "",
+  "deployer": "",
+  "transactions": { "reader": "", "wallet": "", "spot": "", "hedge": "", "perp": "" }
+}

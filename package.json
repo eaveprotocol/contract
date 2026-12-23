@@ -1,0 +1,48 @@
+{
+  "name": "eavefi-contracts",
+  "version": "0.11.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14 <25"
+  },
+  "scripts": {
+    "test:preflight": "node tests/testnet-preflight.mjs",
+    "test:read": "node tests/hyperevm.mjs",
+    "test:contract": "node --test tests/contract.test.mjs",
+    "check:contract": "node scripts/compile.mjs",
+    "v1:wallet": "node scripts/v1-wallet.mjs",
+    "v1:hedge": "node scripts/v1-hedge.mjs",
+    "test:v1-hedge": "node --test tests/v1-hedge.test.mjs tests/hedge-plan.test.mjs",
+    "v1:factory": "node scripts/v1-factory.mjs",
+    "v1:implementation": "node scripts/v1-implementation.mjs",
+    "test:v1": "node --test tests/core-wallet-v1.test.mjs tests/v1-*.test.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/release.mjs",
+    "build:candidate": "node scripts/v1-candidate.mjs && node scripts/v1-margin.mjs && node scripts/v1-public.mjs",
+    "test:candidate": "node tests/candidate-release.mjs && node tests/spot-candidate.mjs && node tests/margin-candidate.mjs",
+    "test:live:998": "node tests/v1-live-998.mjs && node tests/v1-payout-998.mjs",
+    "test:zro:998": "node tests/zro-build-998.mjs && node tests/zro-live-998.mjs",
+    "verify": "npm test && npm run build",
+    "build:unified": "node scripts/unified-build.mjs",
+    "test:unified:998": "npm run build:unified && node tests/unified-998.mjs && node tests/unified-replay-build.mjs && node tests/unified-replay-998.mjs",
+    "test:unified:trades": "node tests/unified-trades-998.mjs",
+    "test:unified:live": "node tests/unified-live-998.mjs",
+    "prepare:unified:999": "npm run build:unified && node scripts/unified-mainnet.mjs",
+    "sign:unified:999": "node scripts/unified-sign.mjs",
+    "test:unified:sign": "node --test tests/unified-sign.mjs tests/block-mode.mjs tests/local-chain.mjs",
+    "test:unified:package": "node --test tests/unified-package.mjs"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.5.1",
+    "@openzeppelin/contracts": "5.6.1",
+    "@openzeppelin/contracts-upgradeable": "5.6.1",
+    "esbuild": "0.25.12",
+    "ethers": "6.17.0",
+    "solc": "0.8.39"
+  },
+  "overrides": {
+    "tmp": "0.2.7",
+    "ws": "8.23.2"
+  }
+}
