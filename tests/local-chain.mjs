@@ -6,7 +6,8 @@ import {test as nodeTest} from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { localChain } from '../scripts/local-chain.mjs';
 import { localServer } from '../scripts/unified-sign.mjs';
-import { reconnectOnDevnet } from '../scripts/sign/local-sign.mjs';
+import { reconnectOnDevnet, signOnDevnet } from '../scripts/sign/local-sign.mjs';
+import { BlockSignFailure } from '../scripts/sign/block-mode.mjs';
 
 // The deployment package pins the Windows x64 build of Anvil.
 const test = process.platform === 'win32' && process.arch === 'x64' ? nodeTest : nodeTest.skip;
@@ -18,6 +19,33 @@ function post(url, input, origin, headers = {}) {
     body:JSON.stringify(input)});
 }
 const req = (method,params=[],id=1) => ({jsonrpc:'2.0',id,method,params});
+
+nodeTest('only a 4100 from the settings signer qualifies for reconnection', async t => {
+  const genesis = '0x' + 'a'.repeat(64);
+  t.mock.method(globalThis,'fetch',async () =>
+    Response.json({chainId:'0x539',genesis,rpc:'http://127.0.0.1:8545'}));
+  for (const [stage,code] of [['read',4100],['sign',4001],['sign',4100]]) {
+    let chain = '0x3e7', signs = 0;
+    const error = Object.assign(Error(), {code});
+    const ask = async (method,params) => {
+      if (method === 'eth_chainId') return chain;
+      if (method === 'wallet_switchEthereumChain') { chain = params[0].chainId; return; }
+      assert.equal(method,'eth_getBlockByNumber');
+      if (stage === 'read') throw error;
+      return {number:'0x0',hash:genesis};
+    };
+    await assert.rejects(signOnDevnet({
+      ask, check:expected => assert.equal(expected,chain), status:() => {}, stranded:() => assert.fail(),
+      sign:async () => { signs++; throw {code:-32603,data:{originalError:error}}; },
+    }), failure => {
+      assert.equal(failure instanceof BlockSignFailure && failure.code === 4100,stage === 'sign' && code === 4100);
+      assert.equal(failure.code,code);
+      return true;
+    });
+    assert.equal(signs,stage === 'sign' ? 1 : 0);
+    assert.equal(chain,'0x3e7');
+  }
+});
 
 nodeTest('4100 recovery only re-requests account access on the verified local network, then returns to 999', async t => {
   const genesis = '0x' + 'a'.repeat(64);

@@ -1,5 +1,5 @@
 import { target as net } from './network.mjs';
-import { blockSignFailure } from './block-mode.mjs';
+import { BlockSignFailure } from './block-mode.mjs';
 
 const main = net.hex, local = '0x539', rpc = 'http://127.0.0.1:8545';
 const switchTo = (ask,chainId) => ask('wallet_switchEthereumChain',[{chainId}]);
@@ -83,7 +83,7 @@ export async function signOnDevnet(options) {
   return onLocalChain(options, async () => {
     options.status('Sign one setting only. Check the full connectionId and cancel on any warning.');
     try { return await options.sign(); }
-    catch (error) { throw blockSignFailure(error); }
+    catch (error) { throw new BlockSignFailure(error); }
   });
 }
 

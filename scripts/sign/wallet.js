@@ -1,5 +1,5 @@
 import { target as net } from './network.mjs';
-import { blockPreference, preferenceBody, metaMaskProvider, blockSignError } from './block-mode.mjs';
+import { blockPreference, preferenceBody, metaMaskProvider, blockSignError, BlockSignFailure } from './block-mode.mjs';
 import { signOnDevnet, reconnectOnDevnet, returnToMain } from './local-sign.mjs';
 const $ = id => document.getElementById(id);
 const steps = [...document.querySelectorAll('li')];
@@ -43,14 +43,13 @@ function run(fn) {
     for (const el of document.querySelectorAll('button, select, input, textarea')) el.disabled = true;
     try { await fn(); }
     catch (error) {
-      const denied = blockDraft?.local && error?.code === 4100;
+      const denied = blockDraft?.local && error instanceof BlockSignFailure && error.code === 4100;
       if (!preview?.verified) preview = null;
-      resetBlockReview();
+      resetBlockReview(denied);
       $('pause').hidden = true;
       $('details').hidden = true;
-      if (denied && !reconnected) $('reconnectPanel').open = true;
       if (denied && reconnected)
-        message('MetaMask still denied signing on 1337 after reconnection (4100). Settings withheld. Do not retry signing.',true);
+        message('MetaMask still denied signing on 1337 after reconnection (4100). No settings sent. Check site permissions before trying again.',true);
       else message(error.code === 4001 ? 'Wallet request cancelled.' : error.message, true);
     } finally {
       busy = false;
@@ -88,13 +87,15 @@ async function readBlockMode() {
   if (!response.ok || typeof data.enabled !== 'boolean') throw Error('Large block status unknown.');
   return data.enabled;
 }
-function resetBlockReview() {
+function resetBlockReview(denied = false) {
   blockDraft = null;
   $('blockReview').hidden = true;
   $('blockConsent').checked = false;
   $('networkConsent').checked = false;
-  $('blockPrepare').hidden = !$('restoreNetwork').hidden;
-  $('reconnectPanel').hidden = !metaMask.has(wallet) || !$('restoreNetwork').hidden || reconnected;
+  $('blockPrepare').hidden = denied || !$('restoreNetwork').hidden;
+  const reconnect = $('reconnectPanel');
+  reconnect.close();
+  if (denied && !reconnected && $('restoreNetwork').hidden) reconnect.show();
 }
 function blockView(enabled) {
   resetBlockReview();
@@ -126,14 +127,8 @@ function blockGuard() {
 }
 function canReconnect() {
   return metaMask.has(wallet) && !blockDraft && !reconnected && $('restoreNetwork').hidden &&
-    !$('blocks').hidden && !$('reconnectPanel').hidden && $('reconnectPanel').open && $('reconnectConsent').checked;
+    !$('blocks').hidden && $('reconnectPanel').open && $('reconnectConsent').checked;
 }
-$('reconnectPanel').ontoggle = () => {
-  if (!$('reconnectPanel').open) {
-    $('reconnectConsent').checked = false;
-    $('reconnect').disabled = true;
-  }
-};
 $('reconnectConsent').onchange = () => { $('reconnect').disabled = busy || !canReconnect(); };
 $('reconnect').onclick = run(async () => {
   if (!canReconnect()) return;
@@ -150,7 +145,6 @@ $('reconnect').onclick = run(async () => {
   const enabled = await readBlockMode();
   await check();
   reconnected = true;
-  $('reconnectPanel').open = false;
   blockView(enabled);
   if (settingsOnly || enabled !== wantsBigBlocks()) {
     message('Account reconnected on ' + net.id + '. Large blocks unchanged. Use the settings button to change them.');
@@ -170,8 +164,7 @@ $('blockPrepare').onclick = run(async () => {
   await guard();
   const draft = blockPreference(enable,Date.now());
   blockDraft = {enabled:enable,nonce:draft.nonce,account:state.deployer,local:metaMask.has(wallet)};
-  $('reconnectPanel').open = false;
-  $('reconnectPanel').hidden = true;
+  $('reconnectPanel').close();
   $('localNetwork').hidden = !blockDraft.local;
   $('networkConsent').checked = false;
   $('blockAction').textContent = JSON.stringify(draft.action);

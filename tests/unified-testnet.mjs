@@ -20,6 +20,8 @@ test('browser targets one network for both HyperCore preferences and deployment'
     const page = await fetch(origin);
     const html = await page.text();
     assert(html.includes('source ' + source + ' · domain 1337'));
+    // A closed dialog cannot be expanded like a normal help disclosure.
+    assert.match(html, /<dialog id="reconnectPanel"(?![^>]*\bopen\b)[^>]*>/);
     assert(html.includes('· ' + chain) && !html.includes('{{'));
     const api = 'https://api.' + host + '/exchange';
     assert(page.headers.get('content-security-policy').includes(api));
