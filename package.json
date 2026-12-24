@@ -31,6 +31,7 @@
     "prepare:unified:999": "npm run build:unified && node scripts/unified-mainnet.mjs",
     "sign:unified:999": "node scripts/unified-sign.mjs",
     "sign:unified:998": "node scripts/unified-testnet.mjs",
+    "verify:unified:998": "node scripts/verify-unified-998.mjs",
     "test:unified:sign:998": "node --test tests/unified-testnet.mjs",
     "test:unified:sign": "node --test tests/unified-sign.mjs tests/block-mode.mjs tests/local-chain.mjs",
     "test:unified:package": "node --test tests/unified-package.mjs"

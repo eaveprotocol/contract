@@ -1,0 +1,59 @@
+{
+  "chainId": 998,
+  "sourceFactory": "0x6CBEe73446Ad1B047dFABBF653c7C1b7764E57C6",
+  "fromBlock": 73084825,
+  "reader": "0x1EcF6cFCE190F6f55122b0b797d5A97Ee5d605D0",
+  "factory": "0xf1Ad47Cf299bdC29018281392C4d8eed85F19eeB",
+  "spot": "0x30EF7C7AC69A28681b6Bb5FBe6006B4512779b58",
+  "margin": "0x371b97957F0Af1EF3071F3508386158C10BEcfFe",
+  "impl": "0x509a08404625A6bD5fc8a17CD85864403F520d52",
+  "market": "0x9714b872a7cd8Bd96b99F0F8C0EBbF3C8997FE2e",
+  "owner": "0xFeff4Af8E80Beefb8a59f3Dbc737d01F08A0B231",
+  "treasury": "0xFeff4Af8E80Beefb8a59f3Dbc737d01F08A0B231",
+  "feeToken": "0x2B3370eE501B4a559b57D449569354196457D8Ab",
+  "runtime": {
+    "0x1ecf6cfce190f6f55122b0b797d5a97ee5d605d0": "0x931478a318b7610e08de50099f983329c7a4c49ce0a563c860b8bcbeab5866bd",
+    "0xf1ad47cf299bdc29018281392c4d8eed85f19eeb": "0x55f491439735ca96124072ed255756596bd63a21c197ba5d6e4db28522de8e1d",
+    "0x509a08404625a6bd5fc8a17cd85864403f520d52": "0xf532351f7a3941ae596473064a80f593cb7d9d0d95ee2d831740918bd2180b71",
+    "0x30ef7c7ac69a28681b6bb5fbe6006b4512779b58": "0x8b597ede8a5b3d876769948404b26399173232e1c9bcbf0856c27beba230fba1",
+    "0x9714b872a7cd8bd96b99f0f8c0ebbf3c8997fe2e": "0x8550f9217960f441967cc880eb0948361028b6e2395d1e1e456f018db08a2ebe",
+    "0x371b97957f0af1ef3071f3508386158c10becffe": "0x6b783ed73cf4ab287f5618835aff65f46ed3cd11a0810d72836c18eae14b470a"
+  },
+  "transactions": [
+    {
+      "action": "HyperEVMRead",
+      "hash": "0xba59443b05d492d0906bd5f8da83a1f26e44d467229c4627ba14f663995efd6a",
+      "block": 73084764,
+      "blockHash": "0x97859518d0d02c506c3d6a0e5101263d795efb93818fec495767860a26bd1b27",
+      "address": "0x1EcF6cFCE190F6f55122b0b797d5A97Ee5d605D0"
+    },
+    {
+      "action": "EavefiStrategyFactory",
+      "hash": "0x46d71277dc64140547270cb3274980a950bf2ed8d5e4826bcd37faccb2ee5088",
+      "block": 73084825,
+      "blockHash": "0x33edaaab60096b951a5de028bb0cb25f4e50bec2f170612614f9116fbc689016",
+      "address": "0xf1Ad47Cf299bdC29018281392C4d8eed85F19eeB"
+    },
+    {
+      "action": "UnifiedSpot",
+      "hash": "0x4e7f5927e0e9e8f6e963b5a5c303e02c807d7cc767a920eb9067061cd8b05170",
+      "block": 73084886,
+      "blockHash": "0x693cd508130cf988a8e0eedb5196f6730e52e16b579d273de5c0dbd149ad73cc",
+      "address": "0x30EF7C7AC69A28681b6Bb5FBe6006B4512779b58"
+    },
+    {
+      "action": "UnifiedMargin",
+      "hash": "0xcc526386fe65e37b90e93f747da1b79426449211d376adbed3dc51955cf5a648",
+      "block": 73084947,
+      "blockHash": "0x0a243cdab742306e2e1443737afc4ba84cc446f2e73d3b653c0435315ad9dc99",
+      "address": "0x371b97957F0Af1EF3071F3508386158C10BEcfFe"
+    },
+    {
+      "action": "connect",
+      "hash": "0xf920330f2fbb3e952757261014018b2a929a124e0815eb98af316aab7441b018",
+      "block": 73085008,
+      "blockHash": "0x8d1f2e7e6231ef7dcc5613e61355fee46cb36ef1fb2486c366838a16cb5e770f",
+      "address": "0xf1Ad47Cf299bdC29018281392C4d8eed85F19eeB"
+    }
+  ]
+}

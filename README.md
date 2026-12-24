@@ -2,7 +2,13 @@
 
 # Eave V1 contracts
 
-## Rehearse and deploy the published V1 on testnet 998
+## Registered V1 factory on HyperEVM testnet 998
+
+Use [the verified deployment](releases/unified-v1-998.json) at `0xf1Ad47Cf299bdC29018281392C4d8eed85F19eeB` from block `73084825`. It uses the published V1 creation code with testnet constructor arguments. The landing repository's `testnet` branch includes the same report for the builder and trigger kit.
+
+With Node 24 and dependencies installed, run `npm run verify:unified:998` to check all five transactions, six deployed contracts and their connections against the public networks. This command only reads chain data. The earlier `releases/unified-998.json` remains available for historical replay.
+
+## Rehearse or deploy a separate V1 instance
 
 Use Node 24 and `npm ci --ignore-scripts`. Run `npm run test:unified:sign:998` to rehearse on local Anvil. It reads the four original creation transactions from HyperEVM 999 and verifies the pinned creation code. The 998 deployment uses that same code with testnet constructor arguments.
 

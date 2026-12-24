@@ -1,5 +1,9 @@
 # Unified V1
 
+## Current HyperEVM testnet deployment
+
+The V1 builder and trigger kit on the `testnet` branch use [the verified 998 deployment](../releases/unified-v1-998.json) at `0xf1Ad47Cf299bdC29018281392C4d8eed85F19eeB` from block `73084825`. Run `npm run verify:unified:998` to recheck the deployment. The live trading records below refer to earlier test contracts.
+
 ## Market support in the current source
 
 The existing `EavefiStrategyFactory` creates one strategy for a mix of spot, native perpetual and HIP-3 orders. The [HyperEVM mainnet deployment](UNIFIED-999.md) uses factory `0x6CBEe73446Ad1B047dFABBF653c7C1b7764E57C6` on chain 999 from block `54587082`. Existing clones and their signed plans retain the ABI and the code at their original addresses. The renamed fixtures under `tests/published-unified` differ from the historical 998 build.
@@ -33,9 +37,9 @@ Run `npm run test:unified:trades` after installing dependencies to recheck the [
 
 Only the owner can cancel the strategy or request manual cancellation. For the first provider cancellation request, the signed bid condition must hold or the strategy must have expired. A zero trigger allows any caller. A restricted trigger permits only the configured address on this path. Once cancellation is pending, the authorized caller may retry after 30 seconds if a later Core block still shows held funds. Expiry alone sends no transaction. Check Core order status after submission. A perpetual stop submits a reduce-only order against an existing position.
 
-## Live 998 run · 2026-12-20 UTC
+## Historical 998 run · 2026-12-20 UTC
 
-[Public deployment and 29 transaction hashes](../releases/unified-998.json) · Factory `0xA6F8af09F5b2eCa7443f072a0B7A6C4DD5BF76e3` at block 72748125. This is a test deployment. The web preview still requires an explicit factory setting to enable wallet controls.
+[Public deployment and 29 transaction hashes](../releases/unified-998.json) · Factory `0xA6F8af09F5b2eCa7443f072a0B7A6C4DD5BF76e3` at block 72748125.
 
 Run `npm run build:unified` followed by `npm run test:unified:live` to verify on-chain receipts, the registered strategy, Core fills and final state without a signing key. Run `npm run test:unified:998` separately for simulations. Later deposits, another approval or unavailable historical data can invalidate the current-state checks.
 
@@ -122,9 +126,9 @@ Call execute(nextIntent()) on the clone. The contract checks the caller, expiry,
 ## Monitoring one registry with Provider Kit 0.12.1
 
 ```sh
-node eavefi-trigger.mjs --candidate unified --caller "$CALLER" --max-gas 800000 --follow
+node eavefi-trigger.mjs --candidate unified --factory 0xf1Ad47Cf299bdC29018281392C4d8eed85F19eeB --from-block 73084825 --caller "$CALLER" --max-gas 800000 --follow
 ```
 
-Set CALLER to the direct provider address. The CLI only simulates. The kit replays StrategyChanged and spot reservation events from block 72748125. It refreshes plans after changes and replays on reorg. All eligible current groups share one market read per pass. `contracts/tools/UnifiedQuote.sol` runs only as constructor bytecode inside eth_call. Separate calls with the same EVM block tag can observe different Core heights. A missing, stale or inconsistent quote blocks entries. No deployment is needed.
+Set CALLER to the direct provider address. The CLI only simulates. The kit replays StrategyChanged and spot reservation events from block 73084825. It refreshes plans after changes and replays on reorg. All eligible current groups share one market read per pass. `contracts/tools/UnifiedQuote.sol` runs only as constructor bytecode inside eth_call. Separate calls with the same EVM block tag can observe different Core heights. A missing, stale or inconsistent quote blocks entries. No deployment is needed.
 
 The monitor rotates through up to four matched strategies and four independent maintenance items per pass. Queued matches must pass again on a fresh quote. It simulates the exact call as the provider, checks the optional gas estimate ceiling in gas units and repeats those checks before dispatch. Each order still requires its own transaction and contract checks. Competing submissions can still revert. Monitor pending settlement separately, including after expiry.
