@@ -16,8 +16,9 @@ function buildWallet(net) {
   }).outputFiles[0].contents;
 }
 
-export function deploymentServer(id, rpc, review, walletCode, devnet = localChain()) {
-  const net = network(id);
+export function deploymentServer(id, rpc, review, walletCode, devnet = localChain(), account = false) {
+  if (account) assert.equal(id, 998);
+  const net = account ? { ...network(id), account: true } : network(id);
   walletCode ??= buildWallet(net);
   const files = new Map([['/', ['index.html','text/html']],
     ['/style.css', ['style.css','text/css']]]);
@@ -39,6 +40,10 @@ export function deploymentServer(id, rpc, review, walletCode, devnet = localChai
         let data = readFileSync(new URL('./' + file, import.meta.url), 'utf8');
         if (file === 'index.html') data = data.replaceAll('{{chain}}', String(id))
           .replaceAll('{{network}}', net.label).replaceAll('{{source}}', net.source);
+        if (account && file === 'index.html') data = data.replaceAll('V1', 'Strategy Account')
+          .replace('Deploy unified factory', 'Deploy strategy account factory')
+          .replace('EavefiStrategyFactory', 'AccountFactory').replace('UnifiedSpot', 'AccountSpot')
+          .replace('UnifiedMargin', 'AccountMargin');
         return res.writeHead(200, { 'Content-Type': type + '; charset=utf-8' }).end(data);
       }
       if (!['/review','/block-mode','/local-chain'].includes(req.url) || req.method !== 'POST' || req.headers.origin !== origin ||

@@ -7,6 +7,9 @@
     "node": ">=24.14 <25"
   },
   "scripts": {
+    "build:account": "node scripts/account-build.mjs",
+    "test:account": "node scripts/account-build.mjs && node --test tests/account.mjs tests/account-deploy.mjs",
+    "sign:account:998": "node scripts/account-build.mjs && node scripts/account-testnet.mjs",
     "test:preflight": "node tests/testnet-preflight.mjs",
     "test:read": "node tests/hyperevm.mjs",
     "test:contract": "node --test tests/contract.test.mjs",

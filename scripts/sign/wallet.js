@@ -12,7 +12,7 @@ let blockDraft = null;
 let pauseRequested = false;
 const same = (a,b) => typeof a === 'string' && a.toLowerCase() === b.toLowerCase();
 const isHash = value => /^0x[0-9a-f]{64}$/.test(value);
-const key = () => 'eavefi.deploy.' + net.id + '.v1.' + state.deployer;
+const key = () => 'eavefi.deploy.' + net.id + (net.account ? '.account.' : '.v1.') + state.deployer;
 const save = () => localStorage.setItem(key(), JSON.stringify(state));
 const ask = (method, params = []) => wallet.request({method,params});
 const message = (value, failed = false) => {

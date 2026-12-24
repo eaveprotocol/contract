@@ -46,7 +46,8 @@ export async function loadRelease(rpc = readOnly(999)) {
   return Object.freeze(bytecode);
 }
 
-function plan({ deployer, nonce }, bytecode) {
+function plan({ deployer, nonce }, bytecode, templates) {
+  const names = Object.keys(templates);
   assert(Number.isSafeInteger(nonce) && nonce >= 0 && nonce <= Number.MAX_SAFE_INTEGER - 4);
   assert(BigInt(deployer) > 0xffffn && deployer !== feeToken && deployer !== writer);
   const addresses = names.map((_, i) => getCreateAddress({ from: deployer, nonce: nonce + i }));
@@ -96,9 +97,15 @@ async function checkRegistry(rpc, binding, deployer, fromBlock, connected, tag) 
 }
 
 export async function review998(rpc, input, bytecode) {
+  return reviewTestnet(rpc, input, bytecode, { templates, pins, source: { sourceFactory: release.factory } });
+}
+
+// Release inputs are supplied by the local CLI only. The browser submits
+// the deployer, nonce and transaction receipts, never a template or pin.
+export async function reviewTestnet(rpc, input, bytecode, { templates, pins, source }) {
   const state = await readState(rpc, input, 998);
   const { deployer, nonce, hashes, step } = state;
-  const { binding, deployments, adminCall } = plan(state, bytecode);
+  const { binding, deployments, adminCall } = plan(state, bytecode, templates);
   const result = { nonce, step, binding, request: null, verified: null };
   const tag = await rpc('eth_blockNumber');
   const block = () => rpc('eth_getBlockByNumber', [tag, false]);
@@ -145,7 +152,7 @@ export async function review998(rpc, input, bytecode) {
         binding.factory, pins, 998);
       for (const [key, address] of Object.entries(binding))
         assert.equal(checked[key === 'factory' ? 'root' : key], address);
-      result.verified = { chainId: 998, sourceFactory: release.factory, fromBlock, ...binding,
+      result.verified = { chainId: 998, ...source, fromBlock, ...binding,
         owner: deployer, treasury: deployer, feeToken, runtime, transactions };
     }
   }
@@ -154,15 +161,15 @@ export async function review998(rpc, input, bytecode) {
   return result.verified ? result : quote(rpc, result, 998, deployments, adminCall);
 }
 
-function saveRelease(report) {
+export function saveRelease(report) {
   const dir = new URL('../data/', import.meta.url);
-  const file = new URL('unified-998.json', dir);
+  const file = new URL(report.accountModel === 1 ? 'account-998.json' : 'unified-998.json', dir);
   mkdirSync(dir, { recursive: true });
   if (existsSync(file)) {
     assert.deepEqual(JSON.parse(readFileSync(file)), report, 'Another verified 998 deployment is already saved.');
     return;
   }
-  const temp = new URL('unified-998.json.tmp', dir);
+  const temp = new URL(file.href + '.tmp');
   writeFileSync(temp, JSON.stringify(report, null, 2) + '\n');
   renameSync(temp, file);
   console.log('Verified testnet factory', report.factory);
