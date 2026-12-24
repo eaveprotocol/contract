@@ -50,15 +50,15 @@
         <div id="blocks" hidden>
           <div class="bar"><strong>Large blocks</strong><span id="blockState"></span></div>
           <p id="blockHint"></p>
-          <details id="reconnectPanel" hidden>
-            <summary>Error 4100 · Reconnect MetaMask</summary>
-            <p>Try once if error 4100 appeared without a signing prompt after switching to 1337.</p>
-            <p>Switch to Local Anvil 1337 on this PC, request site access for the address above and return to HyperEVM 999.</p>
+          <dialog id="reconnectPanel" aria-labelledby="reconnectTitle">
+            <strong id="reconnectTitle">MetaMask denied the settings signature (4100)</strong>
+            <p>No setting was sent. You can reconnect once to restore access for this address.</p>
+            <p>Switch to Local Anvil 1337 on this PC, request account access and return to HyperEVM 999.</p>
             <code>http://127.0.0.1:8545</code>
             <p class="caution">Select only the existing address. Cancel any signature, transaction or API wallet approval during reconnection.</p>
             <label><input type="checkbox" id="reconnectConsent"><span>Request a local network switch and reconnect the same account.</span></label>
             <button id="reconnect" disabled>Reconnect MetaMask</button>
-          </details>
+          </dialog>
           <button id="blockPrepare">Enable large blocks</button>
           <div id="blockReview" hidden>
             <p class="caption">Settings for HyperCore mainnet</p>

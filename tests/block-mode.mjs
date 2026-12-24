@@ -1,16 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Wallet, ZeroAddress } from 'ethers';
-import { blockPreference, preferenceBody, metaMaskProvider, blockSignError, blockSignFailure } from '../scripts/sign/block-mode.mjs';
+import { blockPreference, preferenceBody, metaMaskProvider, blockSignError, BlockSignFailure } from '../scripts/sign/block-mode.mjs';
 
 const nonce = 1700000000123;
 const expiresAfter = nonce + 300000;
 test('MetaMask unauthorized signatures preserve their code for explicit account reconnection', () => {
-  const failure = blockSignFailure({code:-32603,data:{originalError:{code:'4100',message:'private data'}}});
+  const failure = new BlockSignFailure({code:-32603,data:{originalError:{code:'4100',message:'private data'}}});
   assert.equal(failure.code,4100);
-  assert.match(failure.message,/Reconnect/);
+  assert.match(failure.message,/did not authorize/);
   assert.doesNotMatch(failure.message,/private data/);
-  assert.equal(blockSignFailure({code:4001}).code,4001);
+  assert.equal(new BlockSignFailure({code:4001}).code,4001);
 });
 test('MetaMask compatibility checks selected provider, prioritizing EIP-6963 over legacy hints', () => {
   assert(metaMaskProvider({rdns:'io.metamask'}, {}));

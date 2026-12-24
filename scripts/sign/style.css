@@ -49,8 +49,8 @@ code{display:block;margin-top:4px;padding:9px 11px;border-radius:7px;background:
 #localNetwork strong{color:#075b49}
 #localNetwork code{background:#f3f6f5}
 #localNetwork label{margin-top:13px}
-#reconnectPanel{border:1px solid #c4dad2;border-radius:10px;padding:13px;background:white}
-#reconnectPanel summary{font-weight:650;color:#105c47}
+#reconnectPanel{position:static;width:100%;margin:16px 0 0;border:1px solid #c4dad2;border-radius:10px;padding:13px;background:white;color:inherit;font-size:14px}
+#reconnectTitle{color:#873e1a}
 #reconnectPanel code{background:#f3f6f5}
 #reconnectPanel label{margin-top:12px}
 #status{white-space:pre-line}

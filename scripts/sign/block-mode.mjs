@@ -31,17 +31,19 @@ function errorDetails(error) {
   return {code, messages};
 }
 
-export function blockSignFailure(error) {
-  const failure = new Error(blockSignError(error));
-  failure.code = errorDetails(error).code;
-  return failure;
+// Distinguish a failed signature from failures reading the account or switching chains.
+export class BlockSignFailure extends Error {
+  constructor(error) {
+    super(blockSignError(error));
+    this.code = errorDetails(error).code;
+  }
 }
 
 export function blockSignError(error) {
   const {code,messages} = errorDetails(error);
   const reasons = {
     4001:'Signature cancelled in wallet.',
-    4100:'Wallet denied signing. Reconnect after adding a network in MetaMask.',
+    4100:'Wallet did not authorize this settings signature.',
     4200:'Wallet does not support this signature format.',
     4900:'Wallet disconnected. Check the connection.',
     4901:'Check that the wallet is on HyperEVM 999.',
