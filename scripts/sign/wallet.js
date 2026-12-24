@@ -1,3 +1,4 @@
+import { target as net } from './network.mjs';
 import { blockPreference, preferenceBody, metaMaskProvider, blockSignError } from './block-mode.mjs';
 import { signOnDevnet, reconnectOnDevnet, returnToMain } from './local-sign.mjs';
 const $ = id => document.getElementById(id);
@@ -11,7 +12,7 @@ let blockDraft = null;
 let pauseRequested = false;
 const same = (a,b) => typeof a === 'string' && a.toLowerCase() === b.toLowerCase();
 const isHash = value => /^0x[0-9a-f]{64}$/.test(value);
-const key = () => 'eavefi.deploy.999.v1.' + state.deployer;
+const key = () => 'eavefi.deploy.' + net.id + '.v1.' + state.deployer;
 const save = () => localStorage.setItem(key(), JSON.stringify(state));
 const ask = (method, params = []) => wallet.request({method,params});
 const message = (value, failed = false) => {
@@ -29,11 +30,11 @@ function register(provider, info) {
 window.addEventListener('eip6963:announceProvider', e => register(e.detail?.provider, e.detail?.info));
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 
-async function guard(expected = '0x3e7') {
+async function guard(expected = net.hex) {
   const chain = await ask('eth_chainId');
   const [account] = await ask('eth_accounts');
   if (chain !== expected || !same(account,state.deployer))
-    throw Error('Wallet or network changed. Return to the original wallet and HyperEVM 999.');
+    throw Error('Wallet or network changed. Return to the original wallet and HyperEVM ' + net.id + '.');
 }
 function run(fn) {
   return async () => {
@@ -152,7 +153,7 @@ $('reconnect').onclick = run(async () => {
   $('reconnectPanel').open = false;
   blockView(enabled);
   if (settingsOnly || enabled !== wantsBigBlocks()) {
-    message('Account reconnected on 999. Large blocks unchanged. Use the settings button to change them.');
+    message('Account reconnected on ' + net.id + '. Large blocks unchanged. Use the settings button to change them.');
   } else await refresh();
 });
 $('restoreNetwork').onclick = run(async () => {
@@ -221,7 +222,7 @@ $('blockSign').onclick = run(async () => {
   message('Submitting once to Hyperliquid and checking the result.');
   let result;
   try {
-    const response = await fetch('https://api.hyperliquid.xyz/exchange', {
+    const response = await fetch(net.exchange, {
       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body),
       credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(15000),
     });
@@ -238,7 +239,7 @@ $('blockSign').onclick = run(async () => {
     if (await readBlockMode() === enabled) {
       if (settingsOnly) {
         blockView(enabled);
-        message('Large blocks ' + (enabled ? 'On' : 'Off') + ' · Confirmed on HyperEVM 999. No deployment transaction sent.');
+        message('Large blocks ' + (enabled ? 'On' : 'Off') + ' · Confirmed on HyperEVM ' + net.id + '. No deployment transaction sent.');
         return;
       }
       if (enabled) return refresh();
@@ -324,7 +325,7 @@ async function refresh(restored) {
   $('hash').textContent = report.dataHash;
   $('gas').textContent = Number(request.gas).toLocaleString('en-US') + ' gas';
   $('terms').textContent = step === 4 ? 'I verified the spot and margin address order.' :
-    'I verified the mainnet deployment address, fee recipient and gas.';
+    'I verified the ' + net.label + ' deployment address, fee recipient and gas.';
   $('details').hidden = false;
   $('pause').hidden = false;
   $('sign').textContent = step === 4 ? 'Review connection in wallet' : 'Review deployment in wallet';
@@ -336,13 +337,13 @@ async function connect(only) {
   wallet = providers[Number($('provider').value)];
   if (!wallet) throw Error('Open this address in a browser with a wallet extension.');
   const [account] = await ask('eth_requestAccounts');
-  if ((await ask('eth_chainId')) !== '0x3e7') {
-    try { await ask('wallet_switchEthereumChain',[{chainId:'0x3e7'}]); }
+  if ((await ask('eth_chainId')) !== net.hex) {
+    try { await ask('wallet_switchEthereumChain',[{chainId:net.hex}]); }
     catch (error) {
       if (error.code !== 4902) throw error;
-      await ask('wallet_addEthereumChain',[{chainId:'0x3e7',chainName:'HyperEVM',
-        nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.hyperliquid.xyz/evm']}]);
-      await ask('wallet_switchEthereumChain',[{chainId:'0x3e7'}]);
+      await ask('wallet_addEthereumChain',[{chainId:net.hex,chainName:net.name,
+        nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[net.rpc]}]);
+      await ask('wallet_switchEthereumChain',[{chainId:net.hex}]);
     }
   }
   if (!/^0x[0-9a-f]{40}$/i.test(account)) throw Error('Check wallet address.');
@@ -406,7 +407,7 @@ $('sign').onclick = run(async () => {
     if (localStorage.getItem(key()) !== JSON.stringify(state)) throw Error('Deployment record changed in another tab. Reload.');
     state.unknown = true;
     save();
-    message('Review in wallet. Approval submits to mainnet.');
+    message('Review in wallet. Approval submits to ' + net.label + '.');
     let hash;
     try { hash = await ask('eth_sendTransaction',[tx]); }
     catch (error) {
@@ -435,5 +436,5 @@ function download(name,data) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href),3000);
 }
-$('backup').onclick = () => download('eavefi-999-record.json',state);
+$('backup').onclick = () => download('eavefi-' + net.id + '-record.json',state);
 $('download').onclick = () => download('verified-pins.json',preview.verified);

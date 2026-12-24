@@ -2,13 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eavefi · V1 factory deployment</title>
+<title>Eavefi · {{network}} {{chain}} · V1 factory deployment</title>
 <link rel="stylesheet" href="/style.css">
 <script src="/wallet.js" type="module"></script>
 <header><div class="wrap bar">
   <strong class="brand"><svg width="29" height="28" viewBox="0 0 29 28" aria-hidden="true">
     <path fill="#0b8062" d="M9 2H29L25 9H5ZM4.5 10.5H24.5L21 17H1ZM0 19H20L16 26H5Z"/></svg>eavefi</strong>
-  <span class="net">Target · HyperEVM 999</span>
+  <span class="net">HyperEVM {{network}} · {{chain}}</span>
 </div></header>
 <main class="wrap">
   <p class="label">DEPLOYMENT &nbsp; / &nbsp; V1</p>
@@ -29,11 +29,11 @@
       <h2>Before signing</h2>
       <p class="caption">Verify the existing wallet address and setting. Enable with <b>true</b>, disable with <b>false</b>.</p>
       <p class="caption">Requests expire after five minutes. Large blocks stay enabled until you disable them.</p>
-      <p class="caption">MetaMask signs on a local chain before returning to HyperEVM 999. Check your network if interrupted.</p>
+      <p class="caption">MetaMask signs on a local chain before returning to HyperEVM {{chain}}. Check your network if interrupted.</p>
     </section>
     <section class="panel">
       <h2 id="title">Connect wallet</h2>
-      <p id="desc">Use the first button for large blocks only. During deployment this wallet becomes both administrator and protocol recipient.</p>
+      <p id="desc">The connected wallet becomes the administrator and initial fee recipient on {{network}}.</p>
       <div id="initial">
         <dl>
           <dt>Protocol fee</dt><dd>0.035%</dd>
@@ -41,8 +41,8 @@
           <dt>Transaction value</dt><dd>0 HYPE plus gas</dd>
         </dl>
         <select id="provider" aria-label="Wallet" hidden></select>
-        <button id="blockOnly">Configure large blocks only</button>
-        <button id="connect" class="light">Connect and deploy</button>
+        <button id="connect">Connect and deploy</button>
+        <button id="blockOnly" class="light">Configure large blocks only</button>
       </div>
       <div id="active" hidden>
         <p class="caption" id="role">Deployer · Admin · Initial recipient</p>
@@ -53,7 +53,7 @@
           <details id="reconnectPanel" hidden>
             <summary>Error 4100 · Reconnect MetaMask</summary>
             <p>Try once if error 4100 appeared without a signing prompt after switching to 1337.</p>
-            <p>Switch to Local Anvil 1337 on this PC, request site access for the address above and return to HyperEVM 999.</p>
+            <p>Switch to Local Anvil 1337 on this PC, request site access for the address above and return to HyperEVM {{chain}}.</p>
             <code>http://127.0.0.1:8545</code>
             <p class="caution">Select only the existing address. Cancel any signature, transaction or API wallet approval during reconnection.</p>
             <label><input type="checkbox" id="reconnectConsent"><span>Request a local network switch and reconnect the same account.</span></label>
@@ -61,18 +61,18 @@
           </details>
           <button id="blockPrepare">Enable large blocks</button>
           <div id="blockReview" hidden>
-            <p class="caption">Settings for HyperCore mainnet</p>
+            <p class="caption">Settings for HyperCore {{network}}</p>
             <code id="blockAction"></code>
             <p class="caption">Verify connectionId in your wallet</p>
             <code id="blockId"></code>
             <p class="caption" id="blockExpiry"></p>
-            <p>Verify Exchange · Agent · source a · domain 1337. Agent is the message format. This grants no API wallet trading rights.</p>
+            <p>Verify Exchange · Agent · source {{source}} · domain 1337. Agent is the message format. This grants no API wallet trading rights.</p>
             <div id="localNetwork" hidden>
               <strong>MetaMask signing steps</strong>
-              <p>① Switch to local Anvil (1337)<br>② Sign one settings message<br>③ Return to HyperEVM (999) and submit</p>
+              <p>① Switch to local Anvil (1337)<br>② Sign one settings message<br>③ Return to HyperEVM ({{chain}}) and submit</p>
               <code>http://127.0.0.1:8545</code>
-              <p>The local chain runs on this PC. Signed settings apply to HyperCore mainnet. MetaMask may retain the local network.</p>
-              <label><input type="checkbox" id="networkConsent"><span>Request local network addition, switch and return to 999.</span></label>
+              <p>The local chain runs on this PC. Signed settings apply to HyperCore {{network}}. MetaMask may retain the local network.</p>
+              <label><input type="checkbox" id="networkConsent"><span>Request local network addition, switch and return to {{chain}}.</span></label>
             </div>
             <p class="caution">Cancel on any risk warning or missing or mismatched connectionId. Reject transfers, token approvals and ApproveAgent requests.</p>
             <label><input type="checkbox" id="blockConsent"><span>Only this wallet’s block setting changes. Signing submits it to the official Hyperliquid API.</span></label>
@@ -95,7 +95,7 @@
           <label><input type="checkbox" id="consent"><span id="terms"></span></label>
           <button id="sign" disabled>Review in wallet</button>
         </div>
-        <button id="restoreNetwork" hidden>Return to HyperEVM 999</button>
+        <button id="restoreNetwork" hidden>Return to HyperEVM {{chain}}</button>
         <button class="light" id="check">Check deployment</button>
         <button class="light" id="home" hidden>Back to start</button>
         <button class="light" id="backup" hidden>Save deployment record</button>

@@ -1,6 +1,7 @@
+import { target as net } from './network.mjs';
 import { blockSignFailure } from './block-mode.mjs';
 
-const main = '0x3e7', local = '0x539', rpc = 'http://127.0.0.1:8545';
+const main = net.hex, local = '0x539', rpc = 'http://127.0.0.1:8545';
 const switchTo = (ask,chainId) => ask('wallet_switchEthereumChain',[{chainId}]);
 const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
 
@@ -15,7 +16,7 @@ async function confirmNetwork(ask,chain) {
 export async function returnToMain(ask) {
   const id = await ask('eth_chainId');
   if (id === main) return;
-  if (id !== local) throw Error('Return to HyperEVM 999 in your wallet.');
+  if (id !== local) throw Error('Return to HyperEVM ' + net.id + ' in your wallet.');
   await switchTo(ask,main);
   await confirmNetwork(ask,main);
 }
@@ -67,11 +68,11 @@ async function onLocalChain({ask,check,status,stranded}, operation) {
     result = await operation();
     await verify();
   } finally {
-    status('Verify return to HyperEVM 999.');
+    status('Verify return to HyperEVM ' + net.id + '.');
     try { await returnToMain(ask); }
     catch {
       stranded();
-      throw Error('Return to HyperEVM 999 unverified. Settings withheld. Restore the network first.');
+      throw Error('Return to HyperEVM ' + net.id + ' unverified. Settings withheld. Restore the network first.');
     }
   }
   await check(main);

@@ -1,8 +1,8 @@
+import { target as net } from './network.mjs';
 import { Signature, ZeroAddress, concat, getAddress, keccak256, toBeHex, toUtf8Bytes, verifyTypedData } from 'ethers';
 
 // Mirrors use_big_blocks and action_hash in the official Hyperliquid Python SDK.
-// HyperCore mainnet uses source "a" and an Exchange signing domain of 1337.
-// All deployment transactions remain on 999. Block settings are signed separately.
+// Both networks sign block preferences on domain 1337, with different sources.
 const domain = {name:'Exchange', version:'1', chainId:1337, verifyingContract:ZeroAddress};
 const types = {
   Agent:[{name:'source',type:'string'},{name:'connectionId',type:'bytes32'}],
@@ -44,14 +44,14 @@ export function blockSignError(error) {
     4100:'Wallet denied signing. Reconnect after adding a network in MetaMask.',
     4200:'Wallet does not support this signature format.',
     4900:'Wallet disconnected. Check the connection.',
-    4901:'Check that the wallet is on HyperEVM 999.',
+    4901:'Check that the wallet is on HyperEVM ' + net.id + '.',
     '-32002':'Wallet request pending. Do not send duplicates.',
     '-32601':'Wallet does not support eth_signTypedData_v4.',
     '-32602':'Wallet rejected the signing data format.',
   };
   const mismatch = /must match the active chainId|chain.?id mismatch|chain.?id does not match/i.test(messages);
   const reason = mismatch && code !== 4001
-    ? 'Wallet rejected domain 1337 due to network mismatch. Verify return to HyperEVM 999.'
+    ? 'Wallet rejected domain 1337 due to network mismatch. Verify return to HyperEVM ' + net.id + '.'
     : reasons[code] ?? 'Wallet failed to sign for HyperCore. Stop if warned.';
   return reason + ' No settings request was sent.' + (code === undefined ? '' : ' (wallet error ' + code + ')');
 }
@@ -70,7 +70,7 @@ export function blockPreference(enabled, nonce) {
   // MessagePack map with exactly two fields, then uint64 nonce, no vault, expiry marker and timestamp.
   const encoded = new Uint8Array([0x82,...shortString('type'),...shortString(action.type),
     ...shortString('usingBigBlocks'),enabled ? 0xc3 : 0xc2]);
-  const message = {source:'a',connectionId:keccak256(concat([
+  const message = {source:net.source,connectionId:keccak256(concat([
     encoded,toBeHex(nonce,8),'0x0000',toBeHex(expiresAfter,8),
   ]))};
   const typed = {domain,types:{...types,EIP712Domain:domainFields},primaryType:'Agent',message};

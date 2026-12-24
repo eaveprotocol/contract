@@ -2,6 +2,20 @@
 
 # Eave V1 contracts
 
+## Rehearse and deploy the published V1 on testnet 998
+
+Use Node 24 and `npm ci --ignore-scripts`. Run `npm run test:unified:sign:998` to rehearse on local Anvil. It reads the four original creation transactions from HyperEVM 999 and verifies the pinned creation code. The 998 deployment uses that same code with testnet constructor arguments.
+
+Run `npm run sign:unified:998` or open `testnet.cmd` on Windows. Open [the local signer](http://127.0.0.1:18798/) in your wallet browser. Check the 998 label. The connected account becomes the administrator and initial fee recipient. It needs an active testnet Core account and testnet HYPE for gas.
+
+1. Choose **Connect and deploy**. Enable large blocks if prompted. This setting has a separate signature.
+2. Review the address and gas before each of the four deployments and the final module connection. Use **Check deployment** after each confirmation. Avoid unrelated transactions from that account until all five steps finish.
+3. After the last check, save the deployment record and restore the previous block setting. The server writes the public report to `data/unified-998.json` once the six contracts and their connections have been verified.
+
+Reconnect with the same account and browser to resume. If a submission is uncertain, check wallet history and restore the existing transaction hashes before continuing. The signer never needs a private key or a seed phrase.
+
+## Contract source
+
 > **Compatibility** This source revision changes EIP-712 domains, factory identity and reader bytecode. The addresses and release fingerprints below describe earlier deployments. Use matching clients for those deployments. Verify and review new builds independently before signing or deploying.
 
 Create conditional strategies that combine spot, native perpetual and HIP-3 orders in one signed plan. The factory creates a strategy for each plan. Trigger providers monitor its conditions and simulate the next action.
